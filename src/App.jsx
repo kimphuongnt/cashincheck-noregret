@@ -5,10 +5,10 @@ import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import { GlobalStyles } from '@mui/material';
 import Box from '@mui/material/Box';
+
 import Header from './components/Header';
 import Footer from './components/Footer';
 import FontLoader from './components/FontLoader';
-import BackgroundFX from './components/BackgroundFX';
 import HomePage from './pages/HomePage';
 import SignupPage from './pages/SignupPage';
 
@@ -42,25 +42,11 @@ function App() {
       <BrowserRouter>
         <Header />
         <BackgroundFX />
-        <BackgroundFX />
-        <Box
-          component="main"
-          sx={{
-            position: 'relative',
-            flex: 1,
-            background: 'transparent',
-            zIndex: 1,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            py: 4,
-          }}
-        >
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/signup" element={<SignupPage />} />
-          </Routes>
-        </Box>
+
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/signup" element={<SignupPage />} />
+        </Routes>
         <Footer />
       </BrowserRouter>
     </ThemeProvider>

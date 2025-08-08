@@ -5,12 +5,19 @@ import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import { motion } from 'framer-motion';
 import { Box } from '@mui/material';
+import { useNavigate } from 'react-router-dom';
 
 const MotionBox = motion(Box);
 const fadeUp = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } } };
 const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.05 } } };
 
 function Section({ section, index }) {
+  const navigate = useNavigate();
+
+  const handleStartNow = () => {
+    navigate('/signup');
+  };
+
   return (
     <MotionBox
       component={motion.section}
@@ -62,12 +69,12 @@ function Section({ section, index }) {
               </Stack>
             </MotionBox>
           )}
-          {section.title === 'Bắt đầu ngay' && (
+          {section.title === 'Bắt đầu' && (
             <MotionBox variants={fadeUp}>
               <motion.div whileHover={{ scale: 1.045 }} whileTap={{ scale: 0.97 }}>
                 <Button
                   size="large"
-                  onClick={() => alert('Bắt đầu ngay!')}
+                  onClick={handleStartNow}
                   sx={{
                     px: 3.8,
                     py: 1.6,
@@ -77,7 +84,7 @@ function Section({ section, index }) {
                     color: '#fff',
                   }}
                 >
-                  Bắt đầu ngay
+                  Bắt đầu
                 </Button>
               </motion.div>
             </MotionBox>

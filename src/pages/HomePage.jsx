@@ -1,7 +1,6 @@
 import React from 'react';
 import Box from '@mui/material/Box';
 import Section from '../components/Section';
-import BackgroundFX from '../components/BackgroundFX';
 
 const sections = [
   {
@@ -17,7 +16,7 @@ const sections = [
     chips: ['Ngân sách linh hoạt', 'Báo cáo trực quan', 'Nhắc nhở hoá đơn'],
   },
   {
-    title: 'Bắt đầu ngay',
+    title: 'Bắt đầu',
     content: 'Đăng ký miễn phí và bắt đầu quản lý tài chính hiệu quả hơn!',
     bg: 'transparent',
     chips: ['Miễn phí', 'Không cần thẻ', 'Dùng ngay'],
@@ -27,7 +26,6 @@ const sections = [
 function HomePage() {
   return (
     <>
-      <BackgroundFX />
       <Box
         component="main"
         sx={{
